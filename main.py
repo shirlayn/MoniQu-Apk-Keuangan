@@ -235,7 +235,7 @@ def show_page(image_path):
         if not recent_transactions:
             draw.text(
                 (62, 345),
-                "Belum ada aktivitas",
+                "No transactions yet.",
                 fill="#777777",
                 font=font_name
             )
@@ -377,17 +377,7 @@ def show_page(image_path):
 
         eye_button.place(x=265, y=370, width=30, height=30)
 
-        agree_var = tk.BooleanVar()
-
-        agree_check = tk.Checkbutton(
-            window,
-            variable=agree_var,
-            bg="white",
-            activebackground="white",
-            selectcolor="#4169E1"
-        )
-        agree_check.place(x=16, y=414)
-
+   
         create_button = tk.Button(
         window,
         text="CREATE ACCOUNT",
@@ -416,14 +406,6 @@ def show_page(image_path):
         # mengambil nama pengguna yang sedang login
         user_name = current_user["name"] if current_user else "User"
 
-        # Menutup tulisan bawaan dari desain gambar awal
-        cover_name = tk.Label(
-            window,
-            text="",
-            bg="#FCECEF",
-            bd=0
-        )
-        cover_name.place(x=20, y=33, width=130, height=40)
 
         # menampilkan sapaan dan nama pengguna aktif
         welcome_label = tk.Label(
@@ -530,7 +512,7 @@ def show_page(image_path):
         if not recent_transactions:
             recent_canvas.create_text(
                 10, 15,
-                text="Belum ada aktivitas",
+                text="No transactions yet.",
                 anchor="nw",
                 font=("Arial", 9),
                 fill="#777777"
@@ -705,7 +687,7 @@ def show_page(image_path):
 
                 chart_canvas.create_text(
                     150, 160,
-                    text="Belum ada pengeluaran",
+                    text="No expenses recorded.",
                     font=("Arial", 10),
                     fill="#A58C94"
                 )
@@ -945,7 +927,7 @@ def show_page(image_path):
             if not filtered_transactions:
                 empty_label = tk.Label(
                     transaction_list,
-                    text="Belum ada transaksi.",
+                    text="No transactions yet.",
                     font=("Arial", 9),
                     bg="white",
                     fg="#777777"
